@@ -1,0 +1,7 @@
+greeting:
+  name: "Daniel"
+fizzbuzz:
+  three: "Foo"
+  five: "Bar"
+  both: "${fizzbuzz.three}${fizzbuzz.five}"
+  max: 150
