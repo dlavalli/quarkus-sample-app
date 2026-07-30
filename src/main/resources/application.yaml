@@ -5,3 +5,17 @@ fizzbuzz:
   five: "Bar"
   both: "${fizzbuzz.three}${fizzbuzz.five}"
   max: 150
+quarkus:
+  datasource:
+    db-kind: "postgresql"
+    username: "postgres"
+    password: "postgres"
+    jdbc:
+      url: "jdbc:postgresql://localhost:5430/wisdom_pet"
+  hibernate-orm:
+    database:
+      generation: "none"
+
+lombok:
+  copyableAnnotations:
+    - jakarta.inject.Inject
