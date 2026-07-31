@@ -1,5 +1,6 @@
 package com.lavalliere.daniel.quarkus.data.repository;
 
+import com.lavalliere.daniel.quarkus.data.entity.Customer;
 import com.lavalliere.daniel.quarkus.data.entity.Service;
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -11,6 +12,9 @@ import java.util.List;
 @ApplicationScoped
 // public class ServiceRepository {
 public class ServiceRepository implements PanacheRepository<Service> {
+    public Service findByName(String name){
+        return find("name", name).firstResult();
+    }
 //    Version of the repository without Panache
 //    private final EntityManager em;
 //

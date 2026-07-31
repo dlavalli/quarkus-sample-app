@@ -14,4 +14,12 @@ public class VendorRepository implements PanacheRepository<Vendor> {
         // find("name ILIKE ?1", "%" + term + "%").list();
         return find("lower(name) = lower(?1)", name).firstResult();
     }
+
+    public Vendor findByNameAndEmail(String name, String email) {
+        // Alternate way of doing this BUT Parameters.with is deprecated
+
+        // return find("lower(name) = :name and email = :email ",
+        //             Parameters.with("name", name.toLowerCase()).and("email",email)).firstResult();
+        return find("lower(name) = lower(?1) and lower(email) = lower(?2)", name, email).firstResult();
+    }
 }
