@@ -15,3 +15,7 @@ quarkus:
   hibernate-orm:
     database:
       generation: "none"
+  smallrye-graphql:
+    ui:
+      enabled: true
+      always-include: true
